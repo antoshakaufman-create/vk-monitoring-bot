@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: vk-monitoring-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: VK_CONFIRMATION_TOKEN
+        sync: false
+      - key: VK_SECRET_KEY
+        sync: false
+      - key: VK_API_TOKEN
+        sync: false
+      - key: VK_API_VERSION
+        value: "5.199"
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON_CONTENT
+        sync: false
+      - key: SPREADSHEET_ID
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o-mini
+      - key: SUMMARY_INTERVAL_MINUTES
+        value: "60"
